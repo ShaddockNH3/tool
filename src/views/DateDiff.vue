@@ -50,7 +50,7 @@ const summary = computed(() => {
 })
 
 const actions = computed<ToolAction[]>(() => [
-  { label: '重置', icon: RotateCcw, run: () => { input.value = initial } },
+  { label: '重置', icon: RotateCcw, disabled: input.value === initial, run: () => { input.value = initial } },
   {
     label: '复制结果',
     activeLabel: '已复制',
@@ -58,6 +58,7 @@ const actions = computed<ToolAction[]>(() => [
     activeIcon: Check,
     active: copied.value,
     primary: true,
+    disabled: !summary.value,
     run: () => { void copy(summary.value) },
   },
 ])
@@ -69,7 +70,7 @@ const actions = computed<ToolAction[]>(() => [
       <div class="date-row">
         <div class="date-picker-col">
           <div class="field-label">目标日期</div>
-          <UiDatePicker :model-value="input" style="width: 100%" @update:model-value="setDate" />
+          <UiDatePicker :model-value="input" @update:model-value="setDate" />
         </div>
         <div class="chips">
           <UiChip
@@ -85,14 +86,14 @@ const actions = computed<ToolAction[]>(() => [
       </div>
     </UiCard>
 
-    <UiCard>
+    <UiCard v-if="output">
       <div class="date-headline">
         <span class="headline">{{ headline }}</span>
-        <span class="headline-sub">{{ output?.target }} · 今天 {{ output?.today }}</span>
+        <span class="headline-sub">{{ output.target }} · 今天 {{ output.today }}</span>
       </div>
     </UiCard>
 
-    <div class="metric-grid">
+    <div v-if="metrics.length" class="metric-grid">
       <UiMetricCard
         v-for="metric in metrics"
         :key="metric.label"

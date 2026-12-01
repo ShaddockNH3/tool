@@ -99,8 +99,12 @@ defineExpose({ focus })
   background: transparent;
   color: var(--deep-text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
+}
+
+.ui-input-wrap.is-sm .ui-input-el {
+  font-size: 13.5px;
 }
 
 .ui-input-el.is-mono {

@@ -35,7 +35,7 @@ withDefaults(
   align-items: center;
   justify-content: center;
   gap: 7px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-md);
   font-family: inherit;
   font-weight: 600;
@@ -43,6 +43,7 @@ withDefaults(
   white-space: nowrap;
   user-select: none;
   transition: background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),
     transform var(--duration-fast) var(--ease-standard);
 }
@@ -52,31 +53,31 @@ withDefaults(
 }
 
 .ui-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.48;
   cursor: not-allowed;
 }
 
 .ui-btn.is-md {
-  height: 36px;
-  padding: 0 14px;
-  font-size: 13px;
+  height: 38px;
+  padding: 0 15px;
+  font-size: 14px;
 }
 
 .ui-btn.is-sm {
-  height: 30px;
-  padding: 0 10px;
-  font-size: 12px;
+  height: 32px;
+  padding: 0 11px;
+  font-size: 13px;
   border-radius: var(--radius-sm);
 }
 
 .ui-btn.is-circle {
   padding: 0;
-  width: 36px;
+  width: 38px;
   border-radius: var(--radius-pill);
 }
 
 .ui-btn.is-circle.is-sm {
-  width: 30px;
+  width: 32px;
 }
 
 .ui-btn.is-regular {
@@ -93,20 +94,17 @@ withDefaults(
 }
 
 .ui-btn.is-primary {
-  background: var(--primary);
-  color: #ffffff;
-}
-
-:root.dark .ui-btn.is-primary {
-  color: oklch(0.16 0.014 var(--hue));
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-content);
+  border-color: var(--btn-primary-border);
 }
 
 .ui-btn.is-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: var(--btn-primary-bg-hover);
 }
 
 .ui-btn.is-primary:active:not(:disabled) {
-  background: var(--primary-active);
+  background: var(--btn-primary-bg-active);
 }
 
 .ui-btn.is-plain {

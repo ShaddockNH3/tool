@@ -11,6 +11,7 @@ defineProps<{ actions: ToolAction[] }>()
       v-for="action in actions"
       :key="action.label"
       :variant="action.primary ? 'primary' : 'regular'"
+      :disabled="action.disabled"
       @click="action.run"
     >
       <template v-if="action.active && action.activeIcon ? action.activeIcon : action.icon" #icon>

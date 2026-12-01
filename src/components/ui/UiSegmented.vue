@@ -45,9 +45,9 @@ const emit = defineEmits<{
   background: transparent;
   color: var(--text-2);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
-  padding: 5px 12px;
+  padding: 6px 13px;
   border-radius: calc(var(--radius-md) - 3px);
   cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard),

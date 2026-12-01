@@ -5,11 +5,13 @@ withDefaults(
     placeholder?: string
     rows?: number
     mono?: boolean
+    compact?: boolean
   }>(),
   {
     placeholder: '',
     rows: 6,
     mono: false,
+    compact: false,
   },
 )
 
@@ -24,7 +26,7 @@ const emit = defineEmits<{
     :placeholder="placeholder"
     :rows="rows"
     class="ui-textarea"
-    :class="{ 'is-mono': mono }"
+    :class="{ 'is-mono': mono, 'is-compact': compact }"
     @input="emit('update:modelValue', ($event.target as HTMLTextAreaElement).value)"
   />
 </template>
@@ -39,7 +41,7 @@ const emit = defineEmits<{
   background: var(--muted);
   color: var(--deep-text);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.7;
   resize: vertical;
   outline: none;
@@ -47,9 +49,13 @@ const emit = defineEmits<{
     background-color var(--duration-fast) var(--ease-standard);
 }
 
+.ui-textarea.is-compact {
+  min-height: 72px;
+}
+
 .ui-textarea.is-mono {
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 
 .ui-textarea:focus {

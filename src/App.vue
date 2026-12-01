@@ -88,7 +88,13 @@ function handleKeydown(event: KeyboardEvent) {
   }
   if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return
   const target = event.target as HTMLElement | null
-  if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+  if (
+    target &&
+    (target.tagName === 'INPUT' ||
+      target.tagName === 'TEXTAREA' ||
+      target.tagName === 'SELECT' ||
+      target.isContentEditable)
+  ) {
     return
   }
   event.preventDefault()
@@ -104,7 +110,7 @@ watch(
 )
 
 onMounted(() => {
-  desktopQuery = window.matchMedia('(min-width: 1025px)')
+  desktopQuery = window.matchMedia('(min-width: 1024px)')
   syncViewport()
   desktopQuery.addEventListener('change', syncViewport)
   handleScroll()
@@ -151,6 +157,7 @@ onUnmounted(() => {
           variant="plain"
           circle
           aria-label="返回主页"
+          title="返回主页"
           @click="navigate('home')"
         >
           <template #icon>
@@ -161,6 +168,7 @@ onUnmounted(() => {
           variant="plain"
           circle
           :aria-label="isDark ? '切换亮色主题' : '切换暗色主题'"
+          :title="isDark ? '切换亮色主题' : '切换暗色主题'"
           @click="toggleTheme"
         >
           <template #icon>
@@ -182,6 +190,7 @@ onUnmounted(() => {
     <aside
       class="drawer"
       :class="{ 'is-open': drawerOpen, 'is-overlay': !isDesktop }"
+      :inert="!drawerOpen"
       aria-label="工具导航抽屉"
     >
       <div v-if="!isDesktop" class="drawer-mobile-head">

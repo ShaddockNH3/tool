@@ -22,7 +22,7 @@ defineProps<{
   border-radius: var(--radius-md);
   background: var(--caution-bg);
   color: var(--caution-color);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
 }
 

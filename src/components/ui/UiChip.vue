@@ -30,9 +30,9 @@ withDefaults(
   align-items: center;
   gap: 5px;
   border: none;
-  padding: 4px 11px;
+  padding: 5px 12px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   background: var(--muted);
   color: var(--text-2);

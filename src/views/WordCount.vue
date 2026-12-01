@@ -20,7 +20,7 @@ const metrics = computed(() => [
 ])
 
 const actions = computed<ToolAction[]>(() => [
-  { label: '清空', icon: Trash2, run: () => { text.value = '' } },
+  { label: '清空', icon: Trash2, disabled: !text.value, run: () => { text.value = '' } },
   {
     label: '复制结果',
     activeLabel: '已复制',
@@ -28,6 +28,7 @@ const actions = computed<ToolAction[]>(() => [
     activeIcon: Check,
     active: copied.value,
     primary: true,
+    disabled: !text.value,
     run: () => { void copy(metrics.value.map((m) => `${m.label}：${m.value}`).join('\n')) },
   },
 ])

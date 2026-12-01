@@ -57,12 +57,14 @@ function setVariant(next: string) {
 }
 
 function swap() {
-  input.value = output.value ?? ''
+  if (!error.value && output.value !== undefined) {
+    input.value = output.value
+  }
   direction.value = direction.value === 'encode' ? 'decode' : 'encode'
 }
 
 const actions = computed<ToolAction[]>(() => [
-  { label: '清空', icon: Trash2, run: () => { input.value = '' } },
+  { label: '清空', icon: Trash2, disabled: !input.value, run: () => { input.value = '' } },
   { label: '交换', icon: ArrowDownUp, run: swap },
   {
     label: '复制结果',
@@ -71,6 +73,7 @@ const actions = computed<ToolAction[]>(() => [
     activeIcon: Check,
     active: copied.value,
     primary: true,
+    disabled: !output.value,
     run: () => { void copy(output.value ?? '') },
   },
 ])

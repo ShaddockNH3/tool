@@ -22,6 +22,11 @@
   --btn-regular-bg: oklch(0.95 0.025 var(--hue));
   --btn-regular-bg-hover: oklch(0.90 0.05 var(--hue));
   --btn-regular-bg-active: oklch(0.85 0.08 var(--hue));
+  --btn-primary-bg: oklch(0.92 0.045 var(--hue));
+  --btn-primary-bg-hover: oklch(0.88 0.065 var(--hue));
+  --btn-primary-bg-active: oklch(0.83 0.085 var(--hue));
+  --btn-primary-content: oklch(0.46 0.14 var(--hue));
+  --btn-primary-border: color-mix(in oklch, var(--primary) 42%, transparent);
   --btn-plain-bg-hover: oklch(0.95 0.025 var(--hue));
   --btn-plain-bg-active: oklch(0.98 0.01 var(--hue));
   --btn-card-bg-hover: oklch(0.98 0.005 var(--hue));
@@ -33,7 +38,7 @@
 
   --muted: oklch(0.95 0.01 var(--hue));
   --muted-hover: oklch(0.92 0.015 var(--hue));
-  --line-divider: rgba(0, 0, 0, 0.07);
+  --line-divider: rgba(0, 0, 0, 0.08);
   --line-color: rgba(0, 0, 0, 0.10);
   --selection-bg: oklch(0.90 0.05 var(--hue));
 
@@ -60,6 +65,11 @@
   --btn-regular-bg: oklch(0.31 0.032 var(--hue));
   --btn-regular-bg-hover: oklch(0.36 0.038 var(--hue));
   --btn-regular-bg-active: oklch(0.41 0.042 var(--hue));
+  --btn-primary-bg: oklch(0.35 0.065 var(--hue));
+  --btn-primary-bg-hover: oklch(0.40 0.075 var(--hue));
+  --btn-primary-bg-active: oklch(0.45 0.085 var(--hue));
+  --btn-primary-content: oklch(0.90 0.06 var(--hue));
+  --btn-primary-border: color-mix(in oklch, var(--primary) 48%, transparent);
   --btn-plain-bg-hover: oklch(0.28 0.028 var(--hue));
   --btn-plain-bg-active: oklch(0.25 0.022 var(--hue));
   --btn-card-bg-hover: oklch(0.28 0.026 var(--hue));
@@ -123,6 +133,12 @@ body {
 :where(a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])):focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
+}
+
+.ui-input-el:focus-visible,
+.ui-textarea:focus-visible,
+.ui-date-input:focus-visible {
+  outline: none;
 }
 
 /* ==========================================================================
@@ -415,7 +431,7 @@ body {
 }
 
 .drawer-item-title {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.35;
 }
@@ -425,9 +441,9 @@ body {
 }
 
 .drawer-item-sub {
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--content-meta);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 .drawer-item.is-active .drawer-item-sub {
@@ -569,7 +585,7 @@ body {
 }
 
 .date-picker-col {
-  width: 180px;
+  width: 210px;
   max-width: 100%;
 }
 
@@ -597,9 +613,9 @@ body {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Desktop > 1024px | Tablet 769-1024px | Mobile <= 768px)
+   Responsive Breakpoints (Desktop >= 1024px | Tablet 768-1023px | Mobile <= 767px)
    ========================================================================== */
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .workspace {
     padding: 18px 16px 32px;
   }
@@ -613,7 +629,7 @@ body {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .workspace {
     padding: 14px 12px 28px;
   }
@@ -630,6 +646,10 @@ body {
 
   .metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-grid > :first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .convert-select-col,

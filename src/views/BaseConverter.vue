@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { ArrowDownUp, Copy, Check } from 'lucide-vue-next'
+import { ArrowDownUp, Trash2, Copy, Check } from 'lucide-vue-next'
 import ToolShell from '../components/ToolShell.vue'
-import { UiButton, UiCard, UiChip, UiInput, UiSelect } from '../components/ui'
+import { UiButton, UiCard, UiChip, UiCodeOutput, UiSelect, UiTextarea } from '../components/ui'
 import type { SelectOption } from '../components/ui'
 import type { ToolAction } from '../utils/action'
 import { useToolProcessor } from '../composables/useToolProcessor'
@@ -25,7 +25,7 @@ const { input, output, error } = useToolProcessor<string, string>({
   extra: [fromBase, toBase],
 })
 
-function setFrom(value: string) {
+function setFrom(value: string | number) {
   fromBase.value = Number(value) || 10
 }
 
@@ -37,10 +37,18 @@ function swap() {
   const previousFrom = fromBase.value
   fromBase.value = toBase.value
   toBase.value = previousFrom
-  input.value = output.value ?? ''
+  if (!error.value && output.value !== undefined) {
+    input.value = output.value
+  }
 }
 
 const actions = computed<ToolAction[]>(() => [
+  {
+    label: '清空',
+    icon: Trash2,
+    disabled: !input.value,
+    run: () => { input.value = '' },
+  },
   {
     label: '复制结果',
     activeLabel: '已复制',
@@ -48,6 +56,7 @@ const actions = computed<ToolAction[]>(() => [
     activeIcon: Check,
     active: copied.value,
     primary: true,
+    disabled: !output.value,
     run: () => { void copy(output.value ?? '') },
   },
 ])
@@ -55,34 +64,44 @@ const actions = computed<ToolAction[]>(() => [
 
 <template>
   <ToolShell :actions="actions" :error="error">
-    <UiCard>
-      <div class="convert-row">
-        <div class="convert-select-col">
-          <div class="field-label">源进制</div>
-          <UiSelect :model-value="fromBase" :options="baseOptions" @update:model-value="setFrom" />
+    <UiCard title="输入" :meta="`${fromBase} 进制`">
+      <template #header-extra>
+        <div class="base-select-box">
+          <UiSelect
+            :model-value="fromBase"
+            :options="baseOptions"
+            aria-label="选择源进制"
+            @update:model-value="setFrom"
+          />
         </div>
-        <div class="grow">
-          <div class="field-label">输入</div>
-          <UiInput v-model="input" mono placeholder="输入待转换数字…" />
-        </div>
-      </div>
+      </template>
+      <UiTextarea
+        v-model="input"
+        mono
+        compact
+        :rows="2"
+        placeholder="输入待转换数字…"
+      />
+    </UiCard>
 
-      <div class="swap">
-        <UiButton variant="regular" circle aria-label="交换进制与数值" @click="swap">
-          <template #icon><ArrowDownUp :size="16" /></template>
-        </UiButton>
-      </div>
+    <div class="base-swap">
+      <UiButton variant="regular" circle aria-label="交换进制与数值" title="交换进制与数值" @click="swap">
+        <template #icon><ArrowDownUp :size="16" /></template>
+      </UiButton>
+    </div>
 
-      <div class="convert-row">
-        <div class="convert-select-col">
-          <div class="field-label">目标进制</div>
-          <UiSelect :model-value="toBase" :options="baseOptions" @update:model-value="setTo" />
+    <UiCard title="输出" :meta="`${toBase} 进制`">
+      <template #header-extra>
+        <div class="base-select-box">
+          <UiSelect
+            :model-value="toBase"
+            :options="baseOptions"
+            aria-label="选择目标进制"
+            @update:model-value="setTo"
+          />
         </div>
-        <div class="grow">
-          <div class="field-label">输出</div>
-          <UiInput :model-value="output ?? ''" readonly mono />
-        </div>
-      </div>
+      </template>
+      <UiCodeOutput :value="output" compact accent placeholder="转换结果将显示在这里" />
 
       <div class="chips">
         <UiChip
@@ -98,3 +117,15 @@ const actions = computed<ToolAction[]>(() => [
     </UiCard>
   </ToolShell>
 </template>
+
+<style scoped>
+.base-select-box {
+  width: 124px;
+}
+
+.base-swap {
+  display: flex;
+  justify-content: center;
+  margin: -2px 0;
+}
+</style>

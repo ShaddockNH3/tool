@@ -7,5 +7,6 @@ export interface ToolAction {
   activeIcon?: Component
   active?: boolean
   primary?: boolean
+  disabled?: boolean
   run: () => void
 }

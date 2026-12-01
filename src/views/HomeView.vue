@@ -39,7 +39,7 @@ function openTool(key: string) {
   <div class="home-page">
     <header class="home-banner">
       <div class="home-emblem">
-        <BrandIcon :size="52" />
+        <BrandIcon :size="40" />
       </div>
       <h1 class="home-title">Attilio 工具箱</h1>
       <p class="home-subtitle">
@@ -47,7 +47,6 @@ function openTool(key: string) {
       </p>
       <div class="home-meta">
         <UiChip shape="pill" active :clickable="false">{{ tools.length }} 个工具</UiChip>
-        <UiChip shape="pill" :clickable="false">本地计算</UiChip>
         <UiChip shape="pill" :clickable="false">按 / 搜索</UiChip>
       </div>
     </header>
@@ -86,8 +85,6 @@ function openTool(key: string) {
 
     <footer class="home-footer">
       <span>tool.attilio.cc</span>
-      <span>·</span>
-      <span>从左侧菜单或上方列表选择任意工具开始</span>
     </footer>
   </div>
 </template>
@@ -228,12 +225,12 @@ function openTool(key: string) {
 }
 
 .home-row:hover .home-row-icon {
-  background: var(--primary);
-  color: #ffffff;
+  background: var(--btn-regular-bg-hover);
+  color: var(--primary-active);
 }
 
 :root.dark .home-row:hover .home-row-icon {
-  color: oklch(0.16 0.014 var(--hue));
+  color: var(--primary-hover);
 }
 
 .home-row-body {
@@ -245,13 +242,13 @@ function openTool(key: string) {
 }
 
 .home-row-title {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--deep-text);
 }
 
 .home-row-desc {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-2);
   line-height: 1.5;
 }

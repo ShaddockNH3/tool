@@ -39,7 +39,9 @@ const { input, output, error } = useToolProcessor<string, string>({
 function setKind(next: string) {
   const value = next as FormatKind
   kind.value = value
-  input.value = value === 'json' ? DEMO_JSON : DEMO_HTML
+  if (input.value === DEMO_JSON || input.value === DEMO_HTML || !input.value.trim()) {
+    input.value = value === 'json' ? DEMO_JSON : DEMO_HTML
+  }
 }
 
 function setMode(next: string) {
@@ -51,7 +53,7 @@ function copyOutput() {
 }
 
 const actions = computed<ToolAction[]>(() => [
-  { label: '清空', icon: Trash2, run: () => { input.value = '' } },
+  { label: '清空', icon: Trash2, disabled: !input.value, run: () => { input.value = '' } },
   {
     label: '复制结果',
     activeLabel: '已复制',
@@ -59,6 +61,7 @@ const actions = computed<ToolAction[]>(() => [
     activeIcon: Check,
     active: copied.value,
     primary: true,
+    disabled: !output.value,
     run: copyOutput,
   },
 ])
@@ -77,12 +80,17 @@ const actions = computed<ToolAction[]>(() => [
 
     <div class="fmt-grid">
       <UiCard title="输入" meta="自动处理">
-        <UiTextarea v-model="input" mono :rows="10" placeholder="粘贴 JSON 或 HTML…" />
+        <UiTextarea
+          v-model="input"
+          mono
+          :rows="10"
+          :placeholder="kind === 'json' ? '粘贴 JSON…' : '粘贴 HTML…'"
+        />
       </UiCard>
 
       <UiCard title="输出" :meta="`${(output ?? '').length} 字符`">
         <template #header-extra>
-          <UiButton size="sm" variant="regular" @click="copyOutput">
+          <UiButton size="sm" variant="regular" :disabled="!output" @click="copyOutput">
             <template #icon><component :is="copied ? Check : Copy" :size="14" /></template>
             {{ copied ? '已复制' : '复制' }}
           </UiButton>
